@@ -1,0 +1,36 @@
+import React from "react";
+import Header from "./components/Header";
+import AddTask from "./components/AddTask";
+import ShowTask from "./components/ShowTask";
+import "./App.css";
+const App = () => {
+  const [tasklist, setTasklist] = React.useState(
+    JSON.parse(localStorage.getItem("tasklist")) || []
+  );
+
+  const [task, setTask] = React.useState({ name: "" });
+
+  React.useEffect(() => {
+    localStorage.setItem("tasklist", JSON.stringify(tasklist));
+  }, [tasklist]);
+  
+  return (
+    <div className="App container">
+      <Header />
+      <AddTask
+        tasklist={tasklist}
+        setTasklist={setTasklist}
+        task={task}
+        setTask={setTask}
+      />
+      <ShowTask
+        tasklist={tasklist}
+        setTasklist={setTasklist}
+        task={task}
+        setTask={setTask}
+      />
+    </div>
+  );
+};
+
+export default App;
